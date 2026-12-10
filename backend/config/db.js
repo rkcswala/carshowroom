@@ -3,7 +3,7 @@ import mongoose from 'mongoose'
 
 const DBconnection = async ()=>{
   try {
-    await mongoose.connect('mongodb://127.0.0.1:27017/carshowroom')
+    await mongoose.connect('mongodb+srv://rkcswala_db_user:ijG0IOGDmnCmBAF8@cluster0.vzh6et2.mongodb.net/carshowroom')
     console.log('Db connected successfully');
     
   } catch (error) {
