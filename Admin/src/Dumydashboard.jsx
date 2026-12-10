@@ -99,7 +99,7 @@ const [login,setlogin] = useState(false)
 
     } catch (error) {
       console.log('Login Error:', error);
-      alert('Server Error. Please try again.');
+      alert('Server Error',error);
 
     }
   };
