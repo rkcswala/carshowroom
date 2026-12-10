@@ -1,4 +1,4 @@
- const serverApi = 'http://localhost:3000/api';
+ const serverApi = 'https://carshowroom-taupe.vercel.app/api';
 
 
  export default serverApi;
