@@ -12,7 +12,7 @@ import messageRoute from './Routes/messageRoute.js'
 
 const app = express();
 app.use(cors({
-  origin: 'https://carshowroom123.vercel.app',
+  origin: 'https://carshowroom123.vercel.app'||'https://carshowroom420.vercel.app',
   methods: ['GET', 'POST', 'PUT', 'DELETE'],
   credentials: true
 }));
