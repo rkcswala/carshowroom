@@ -11,15 +11,12 @@ import ServiceRoute from './Routes/ServiceRoute.js';
 import messageRoute from './Routes/messageRoute.js'
 
 const app = express();
-app.use(cors({
-  origin: 'https://carshowroom123.vercel.app'||'https://carshowroom420.vercel.app',
-  methods: ['GET', 'POST', 'PUT', 'DELETE'],
-  credentials: true
-}));
-
-
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+
+app.use(cors());
+
+
 
 
 

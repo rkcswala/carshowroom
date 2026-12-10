@@ -1,4 +1,4 @@
- const serverApi = 'https://carshowroom-rksaini.vercel.app';
+ const serverApi = 'http://localhost:3000/api';
 
 
  export default serverApi;
