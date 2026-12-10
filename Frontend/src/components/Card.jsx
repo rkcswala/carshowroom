@@ -50,7 +50,7 @@ useEffect(()=>{
               <h3>{data.price}</h3>
 
               <Secondarybtn
-                event={() => cardetailsbtn(data.id)} title='View Details →'
+                event={() => cardetailsbtn(data._id)} title='View Details →'
               />
 
             </div>
