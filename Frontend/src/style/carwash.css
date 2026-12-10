@@ -1,0 +1,226 @@
+
+
+.carwash-page {
+  min-height: 100vh;
+  background: #f4f6f9;
+  font-family: Arial, sans-serif;
+  padding-bottom: 50px;
+  margin-top: 70px;
+}
+
+/* Header */
+.carwash-header {
+  background: #101827;
+  color: white;
+  text-align: center;
+  padding: 65px 20px;
+}
+
+.carwash-header h1 {
+  font-size: 38px;
+  margin-bottom: 15px;
+}
+
+.carwash-header p {
+  font-size: 17px;
+  color: #cbd5e1;
+}
+
+/* Heading */
+.wash-title {
+  text-align: center;
+  margin: 40px 0 25px;
+  font-size: 28px;
+  color: #101827;
+}
+
+/* Services */
+.wash-services {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  padding: 0 7%;
+}
+
+.wash-service {
+  background: white;
+  padding: 25px;
+  text-align: center;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.wash-service h3 {
+  color: #2563eb;
+  margin-bottom: 12px;
+}
+
+.wash-service p {
+  color: #666;
+  line-height: 1.5;
+}
+
+/* Packages */
+.wash-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  padding: 0 7%;
+}
+
+.wash-card {
+  background: white;
+  padding: 30px 22px;
+  text-align: center;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  transition: 0.3s;
+}
+
+.wash-card:hover {
+  transform: translateY(-7px);
+}
+
+.wash-card h2 {
+  color: #101827;
+  margin-bottom: 18px;
+}
+
+.wash-card h1 {
+  color: #2563eb;
+  font-size: 34px;
+  margin-bottom: 10px;
+}
+
+.wash-card > p {
+  color: #666;
+  margin: 12px 0;
+}
+
+.wash-card hr {
+  margin: 20px 0;
+  border: 1px solid #eee;
+}
+
+.wash-card h3 {
+  margin-bottom: 15px;
+}
+
+.wash-card h3 + p {
+  margin-top: 0;
+}
+
+.wash-card p {
+  color: #555;
+  margin: 13px 0;
+}
+
+.wash-card button {
+  width: 100%;
+  padding: 13px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  margin-top: 20px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.wash-card button:hover {
+  background: #1d4ed8;
+}
+
+
+.washbook-card {
+  position: fixed;
+  justify-self: center;
+  top: 80px;
+  width: 100%;
+  max-width: 480px;
+  max-height: 90vh;
+  padding: 20px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.2);
+}
+
+.edit-header{
+  display: flex;
+  justify-content: space-between;
+  text-align: center;
+}
+
+.edit-header h2 {
+  text-align: center;
+  color: #0f172a;
+  font-size: 20px;
+  margin-bottom: 14px;
+  
+}
+.edit-header button{
+  outline: none;
+  background-color: none;
+  margin-top: 10px;
+
+}
+
+
+.washbook-card form {
+  display: flex;
+  flex-direction: column;
+}
+
+.washbook-card label {
+  margin-bottom: 7px;
+  color: #334155;
+  font-weight: 600;
+}
+
+.washbook-card input,
+.washbook-card select {
+  padding: 8px;
+  margin-bottom: 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 14px;
+  outline: none;
+}
+
+.washbook-card input:focus,
+.washbook-card select:focus {
+  border-color: #0284c7;
+}
+
+.washbook-card button {
+  padding: 10px;
+  border: none;
+  border-radius: 6px;
+  background: #0284c7;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.submit-wash:hover {
+  background: #0369a1;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .wash-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .wash-container,
+  .wash-services {
+    grid-template-columns: 1fr;
+  }
+
+  .carwash-header h1 {
+    font-size: 28px;
+  }
+}

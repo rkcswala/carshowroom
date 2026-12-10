@@ -1,0 +1,242 @@
+.repair-page {
+  background: #f4f6f9;
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+  padding-bottom: 40px;
+  margin-top: 70px;
+}
+
+
+.repair-hero {
+  background: #101827;
+  color: white;
+  text-align: center;
+  padding: 65px 20px;
+}
+
+.repair-hero h1 {
+  font-size: 38px;
+  margin-bottom: 15px;
+}
+
+.repair-hero p {
+  color: #cbd5e1;
+  margin-bottom: 25px;
+}
+
+.repair-hero input {
+  width: 400px;
+  max-width: 100%;
+  padding: 14px;
+  border: none;
+  outline: none;
+  border-radius: 6px;
+  font-size: 15px;
+}
+
+/* Headings */
+.repair-heading {
+  text-align: center;
+  font-size: 28px;
+  margin: 40px 0 25px;
+  color: #101827;
+}
+
+/* Services */
+.service-container {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  padding: 0 6%;
+}
+
+.service-box {
+  background: white;
+  padding: 25px 15px;
+  text-align: center;
+  border-radius: 10px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+.service-box h3 {
+  margin-bottom: 12px;
+  color: #2563eb;
+}
+
+.service-box p {
+  color: #666;
+  line-height: 1.5;
+}
+
+/* Stations */
+.station-container {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px;
+  padding: 0 6%;
+}
+
+.station-card {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.station-image img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+
+.station-info {
+  padding: 20px;
+}
+
+.station-info h2 {
+  margin-bottom: 15px;
+  color: #101827;
+}
+
+.station-info p {
+  margin-bottom: 12px;
+  color: #555;
+  line-height: 1.5;
+}
+
+.station-buttons {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.station-buttons a,
+.station-buttons button {
+  flex: 1;
+  text-align: center;
+  padding: 12px 8px;
+  border: none;
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.station-buttons a {
+  background: #101827;
+  color: white;
+}
+
+.station-buttons button {
+  background: #2563eb;
+  color: white;
+}
+
+.station-buttons a:hover {
+  background: #334155;
+}
+
+.station-buttons button:hover {
+  background: #1d4ed8;
+}
+
+.servicebook-popup {
+  position: fixed;
+  width: 100%;
+  max-width: 480px;
+  top: 80px;
+  justify-self: center;
+  background: white;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+.edit-header{
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+
+ 
+}
+
+
+.edit-header h2 {
+
+  text-align: center;
+  margin-bottom: 10px;
+  color: #101827;
+}
+.edit-header button{
+  position: absolute;
+  right: 20px;
+  top: 0;
+  background: none;
+  
+}
+
+.servicebook-popup form {
+  display: flex;
+  flex-direction: column;
+}
+
+.servicebook-popup label {
+  margin: 10px 0 8px;
+  font-weight: bold;
+  font-size: 14px;
+  color: #333;
+}
+
+.servicebook-popup input,
+.servicebook-popup select {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 14px;
+  outline: none;
+}
+
+.servicebook-popup input:focus,
+.servicebook-popup select:focus {
+  border-color: #2563eb;
+}
+
+.servicebook-popup button {
+  margin-top: 20px;
+  padding: 10px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.servicebook-popup button:hover {
+  background: #1d4ed8;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .service-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .station-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 550px) {
+  .service-container {
+    grid-template-columns: 1fr;
+  }
+
+  .repair-hero h1 {
+    font-size: 28px;
+  }
+
+  .station-buttons {
+    flex-direction: column;
+  }
+}

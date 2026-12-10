@@ -1,0 +1,155 @@
+
+
+.navbar {
+  width: 100%;
+  min-height: 70px;
+  padding: 10px 30px;
+  background: linear-gradient(135deg, #101c36, #174b83);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  box-sizing: border-box;
+}
+
+
+.logo h1 {
+  margin: 0;
+  font-size: 24px;
+  color: white;
+}
+
+.logo span {
+  color: #111;
+}
+
+
+.search {
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+.search input {
+  width: 300px;
+  padding: 10px 35px 10px 10px;
+  border: none;
+  outline: none;
+  border-radius: 20px;
+}
+
+.search-icon {
+  position: absolute;
+  right: 10px;
+  color: black;
+  cursor: pointer;
+  font-size: 20px;
+}
+
+.nav-links {
+  display: flex !important;
+  align-items: center;
+  gap: 25px;
+  position: static;
+  background: transparent;
+  width: auto;
+  padding: 0;
+}
+
+.nav-links a {
+  color: white;
+  text-decoration: none;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.nav-links a:hover {
+  color: #49d61e;
+}
+
+
+.navbar button {
+  display: none;
+}
+
+
+@media screen and (max-width: 768px) {
+
+  .navbar {
+    padding: 10px 15px;
+  }
+
+  .logo h1 {
+    font-size: 18px;
+  }
+
+  .search input {
+    width: 200px;
+    font-size: 12px;
+  }
+
+ 
+  .navbar button{
+    display: block;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 25px;
+    cursor: pointer;
+  }
+
+  
+  .nav-links {
+    display: none !important;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    width: 200px;
+    padding: 15px;
+    background-color: #1f289f;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    border-radius: 0 0 10px 10px;
+    box-shadow: 0 5px 12px rgba(0,0,0,0.3);
+  }
+
+  
+  .nav-links.show {
+    display: flex !important;
+  }
+
+  .nav-links a {
+    padding: 12px;
+    border-bottom: 1px solid #ffffff40;
+  }
+}
+
+.footer {
+  background: #080f1d;
+  color: white;
+  padding: 35px 20px;
+  text-align: center;
+}
+
+.footer h2 {
+  font-size: 28px;
+  font-weight: 800;
+  margin-bottom: 12px;
+}
+
+.footer h2 span {
+  color: #fbbf24;
+}
+
+.footer p {
+  color: #94a3b8;
+  font-size: 14px;
+}
+
+
+
+  

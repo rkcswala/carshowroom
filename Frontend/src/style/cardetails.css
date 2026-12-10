@@ -1,0 +1,231 @@
+
+
+.car-details-page {
+  padding: 30px 7%;
+  background: #f5f7fa;
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+  margin-top: 50px;
+}
+
+.back-btn {
+  padding: 11px 22px;
+  border: none;
+  background: #172554;
+  color: white;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-bottom: 25px;
+  font-size: 15px;
+}
+
+.details-container {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 35px;
+  background: white;
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+}
+
+.car-image-section img {
+  width: 100%;
+  height: 420px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.car-info-section {
+  padding: 15px;
+}
+
+.car-type {
+  display: inline-block;
+  background: #dbeafe;
+  color: #1d4ed8;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.car-info-section h1 {
+  font-size: 36px;
+  color: #172554;
+  margin: 20px 0 10px;
+}
+
+.car-brand {
+  color: #777;
+  font-size: 17px;
+}
+
+.car-price {
+  font-size: 30px;
+  color: #dc2626;
+  margin: 20px 0;
+}
+
+.car-description {
+  color: #555;
+  line-height: 1.8;
+  font-size: 16px;
+}
+
+.action-buttons {
+  display: flex;
+  gap: 15px;
+  margin-top: 30px;
+  flex-wrap: wrap;
+}
+
+.book-btn,
+.contact-btn {
+  padding: 14px 22px;
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: bold;
+}
+
+.book-btn {
+  background: #2563eb;
+  color: white;
+}
+
+.contact-btn {
+  background: #172554;
+  color: white;
+}
+
+.book-btn:hover,
+.contact-btn:hover {
+  opacity: 0.85;
+  transform: translateY(-2px);
+}
+
+.specifications,
+.car-features {
+  background: white;
+  padding: 30px;
+  margin-top: 30px;
+  border-radius: 15px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+}
+
+.specifications h2,
+.car-features h2 {
+  color: #172554;
+  margin-bottom: 25px;
+  font-size: 25px;
+}
+
+.spec-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.spec-card {
+  background: #f1f5f9;
+  padding: 20px;
+  border-radius: 10px;
+  border-left: 4px solid #2563eb;
+}
+
+.spec-card h4 {
+  color: #777;
+  font-size: 14px;
+  margin: 0 0 12px;
+}
+
+.spec-card p {
+  font-size: 17px;
+  font-weight: bold;
+  color: #172554;
+  margin: 0;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.features-grid div {
+  background: #f1f5f9;
+  padding: 17px;
+  border-radius: 8px;
+  color: #334155;
+  font-weight: 600;
+}
+
+.not-found {
+  text-align: center;
+  padding: 100px 20px;
+}
+
+.not-found button {
+  padding: 12px 25px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* Responsive Design */
+
+@media (max-width: 900px) {
+  .details-container {
+    grid-template-columns: 1fr;
+  }
+
+  .spec-grid,
+  .features-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .car-image-section img {
+    height: 350px;
+  }
+}
+
+@media (max-width: 550px) {
+  .car-details-page {
+    padding: 20px 4%;
+  }
+
+  .car-info-section h1 {
+    font-size: 27px;
+  }
+
+  .car-price {
+    font-size: 25px;
+  }
+
+  .spec-grid,
+  .features-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .spec-card,
+  .features-grid div {
+    padding: 13px;
+  }
+
+  .action-buttons {
+    flex-direction: column;
+  }
+
+  .action-buttons button {
+    width: 100%;
+  }
+
+  .car-image-section img {
+    height: 250px;
+  }
+}
