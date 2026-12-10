@@ -11,11 +11,16 @@ import ServiceRoute from './Routes/ServiceRoute.js';
 import messageRoute from './Routes/messageRoute.js'
 
 const app = express();
+app.use(cors({
+  origin: 'https://carshowroom123.vercel.app/',
+  credentials: true
+}));
+
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-app.use(cors());
+
 
 app.use('/api/carbooking', carbookingRoute);
 app.use('/api',Adminroute);
