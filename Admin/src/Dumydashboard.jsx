@@ -27,14 +27,13 @@ import {
 
 
 import { useNavigate } from 'react-router-dom';
-import { useDispatch } from 'react-redux';
-import { adminLogin } from './Redux/userSlice.js'
+
 import serverapi from './serverapi.js';
 
 const DumyAdmin = () => {
 
 
-  const dispatch = useDispatch()
+ 
   const navigate = useNavigate();
 
   
@@ -91,7 +90,7 @@ const [login,setlogin] = useState(false)
       if (data.success) {
 
         alert('Admin Login Successfully!');
-        dispatch(adminLogin(data))
+        
         navigate('/Dashboard');
 
       } else {
