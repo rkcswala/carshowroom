@@ -264,7 +264,7 @@ const AdminDashboard = () => {
         method: 'GET',
       });
       const data = await response.json();
-      // console.log(data.addcardetails);
+     
 
       setaddcars(data.addcardetails)
       settotalcar(data.addcardetails.length())
