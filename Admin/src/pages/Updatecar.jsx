@@ -29,58 +29,58 @@ const Updatecar = () => {
   });
 
   // 1. Fetch existing car details
-  const fetchcardetails = async () => {
-    try {
-      const response = await fetch(
-        'http://localhost:3000/api/getcardetails'
-      );
+  // const fetchcardetails = async () => {
+  //   try {
+  //     const response = await fetch(
+  //       'http://localhost:3000/api/getcardetails'
+  //     );
 
-      const data = await response.json();
+  //     const data = await response.json();
 
-      if (!response.ok) {
-        throw new Error( 'Failed to fetch car details');
-      }
+  //     if (!response.ok) {
+  //       throw new Error( 'Failed to fetch car details');
+  //     }
 
-      const allcars = data.addcardetails || [];
+  //     const allcars = data.addcardetails || [];
 
-      const selectedCar = allcars.find(
-        (item) => item._id === id
-      );
+  //     const selectedCar = allcars.find(
+  //       (item) => item._id === id
+  //     );
 
-      if (!selectedCar) {
-        alert('Car not found.');
-        navigate('/dashboard');
-        return;
-      }
+  //     if (!selectedCar) {
+  //       alert('Car not found.');
+  //       navigate('/dashboard');
+  //       return;
+  //     }
 
-      setCar({
-        name: selectedCar.name || '',
-        brand: selectedCar.brand || '',
-        price: selectedCar.price || '',
-        model: selectedCar.model || '',
-        year: selectedCar.year || '',
-        fuel: selectedCar.fuel || '',
-        transmission: selectedCar.transmission || '',
-        type: selectedCar.type || '',
-        color: selectedCar.color || '',
-        mileage: selectedCar.mileage || '',
-        seats: selectedCar.seats || '',
-        image: selectedCar.image || '',
-        description: selectedCar.description || '',
-        features: Array.isArray(selectedCar.features)
-          ? selectedCar.features.join(', ')
-          : ''
-      });
+  //     setCar({
+  //       name: selectedCar.name || '',
+  //       brand: selectedCar.brand || '',
+  //       price: selectedCar.price || '',
+  //       model: selectedCar.model || '',
+  //       year: selectedCar.year || '',
+  //       fuel: selectedCar.fuel || '',
+  //       transmission: selectedCar.transmission || '',
+  //       type: selectedCar.type || '',
+  //       color: selectedCar.color || '',
+  //       mileage: selectedCar.mileage || '',
+  //       seats: selectedCar.seats || '',
+  //       image: selectedCar.image || '',
+  //       description: selectedCar.description || '',
+  //       features: Array.isArray(selectedCar.features)
+  //         ? selectedCar.features.join(', ')
+  //         : ''
+  //     });
 
-    } catch (error) {
-      console.log('Fetch Error:', error);
-      alert('Unable to fetch car details.');
-    }
-  };
+  //   } catch (error) {
+  //     console.log('Fetch Error:', error);
+  //     alert('Unable to fetch car details.');
+  //   }
+  // };
 
-  useEffect(() => {
-    fetchcardetails();
-  }, [id]);
+  // useEffect(() => {
+  //   fetchcardetails();
+  // }, [id]);
 
   
   const handleChange = (e) => {
@@ -99,7 +99,7 @@ const Updatecar = () => {
     setLoading(true);
 
     try {
-      const response = await fetch(`${serverapi}/updatecar`,
+      const response = await fetch(`${serverapi}/showroomcar/updatecar`,
        
         {
           method: 'PUT',

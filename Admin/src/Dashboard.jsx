@@ -234,7 +234,7 @@ const AdminDashboard = () => {
 
   const deletecar = async (id) => {
     try {
-      const response = await fetch(`${serverapi}/deletecar/${id}`,
+      const response = await fetch(`${serverapi}/showroomcar/deletecar/${id}`,
        
         {
           method: 'DELETE'
@@ -260,11 +260,11 @@ const AdminDashboard = () => {
 
   const cardetails = async () => {
     try {
-      const response = await fetch(`${serverapi}/api/getcardetails`, {
+      const response = await fetch(`${serverapi}/showroomcar/getcardetails`, {
         method: 'GET',
       });
       const data = await response.json();
-      console.log(data.addcardetails);
+      // console.log(data.addcardetails);
 
       setaddcars(data.addcardetails)
       settotalcar(data.addcardetails.length)
@@ -293,7 +293,7 @@ const AdminDashboard = () => {
 
   const getmessage = async () => {
     try {
-      const response = await fetch('http://localhost:3000/api/contact/allmessage', {
+      const response = await fetch(`${serverapi}/contact/allmessage`, {
         method: 'GET'
       })
       const data = await response.json()
@@ -311,13 +311,11 @@ const AdminDashboard = () => {
 
 
   useEffect(() => {
-   
+    
       fetchcardetails();
       cardetails();
       service();
       getmessage();
-   
-
 
   }, []);
 

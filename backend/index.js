@@ -21,7 +21,7 @@ app.use(cors())
 
 app.use('/api/carbooking', carbookingRoute);
 app.use('/api',Adminroute);
-app.use('/api',AddcarRoute);
+app.use('/api/showroomcar',AddcarRoute);
 app.use('/api/service',ServiceRoute)
 app.use('/api/contact',messageRoute)
 

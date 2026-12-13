@@ -3,12 +3,11 @@ import mongoose from 'mongoose'
 
 const DBconnection = async ()=>{
   try {
-    await mongoose.connect('mongodb+srv://rkcswala_db_user:ijG0IOGDmnCmBAF8@cluster0.vzh6et2.mongodb.net/carshowroom')
+    await mongoose.connect(process.env.DATABASE_URI)
     console.log('Db connected successfully');
     
   } catch (error) {
-    console.log('db connection failed',error);
-    
+   message: error.message
   }
 }
 

@@ -34,7 +34,7 @@ const AddCar = () => {
     e.preventDefault();
 
     try {
-      const response = await fetch(`${serverapi}/addnewcar`, {
+      const response = await fetch(`${serverapi}/showroomcar/addnewcar`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'
