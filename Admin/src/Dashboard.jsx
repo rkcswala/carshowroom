@@ -260,11 +260,11 @@ const AdminDashboard = () => {
 
   const cardetails = async () => {
     try {
-      const response = await fetch(`${serverapi}/getcardetails`, {
+      const response = await fetch(`${serverapi}/api/getcardetails`, {
         method: 'GET',
       });
       const data = await response.json();
-      // console.log(data.addcardetails);
+      console.log(data.addcardetails);
 
       setaddcars(data.addcardetails)
       settotalcar(data.addcardetails.length)
