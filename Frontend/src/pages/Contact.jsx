@@ -23,7 +23,7 @@ const Contact = () => {
     e.preventDefault();
 
     try {
-      const response = await fetch(`${serverApi}/contact/postmessage`, {
+      const response = await fetch(`${serverApi}/api/contact/postmessage`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'

@@ -143,7 +143,7 @@ const AdminDashboard = () => {
       });
       const data = await response.json();
       setbookcar(data.bookings);
-      settotalbooking(data.bookings.length())
+      settotalbooking(data.bookings.length)
 
     } catch (error) {
       console.error('Error fetching car details:', error);
@@ -267,7 +267,7 @@ const AdminDashboard = () => {
      
 
       setaddcars(data.addcardetails)
-      settotalcar(data.addcardetails.length())
+      settotalcar(data.addcardetails.length)
 
     } catch (error) {
       console.error('Error fetching car details:', error);
@@ -300,7 +300,7 @@ const AdminDashboard = () => {
       // console.log(data.data);
 
       setmessage(data.data)
-      settotalmessage(data.data.length())
+      settotalmessage(data.data.length)
 
 
     } catch (error) {

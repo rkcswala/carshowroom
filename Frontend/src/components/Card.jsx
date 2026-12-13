@@ -3,7 +3,7 @@ import React, { useEffect, useState } from 'react'
 import { CiStar } from "react-icons/ci";
 import Secondarybtn from './Secondarybtn.jsx';
 import { useNavigate } from 'react-router-dom';
-
+import serverApi from '../serverapi.js'
 const Card = () => {
 
   const navigate = useNavigate();
@@ -16,11 +16,11 @@ const Card = () => {
 
  const cardetails = async () => {
     try {
-      const response = await fetch('http://localhost:3000/api/getcardetails', {
+      const response = await fetch(`${serverApi}/api/showroomcar/getcardetails`, {
         method: 'GET',
       });
       const data = await response.json();
-      // console.log(data);
+  
       
       setcars(data.addcardetails)
       

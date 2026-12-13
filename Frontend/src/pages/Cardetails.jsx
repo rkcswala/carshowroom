@@ -16,7 +16,7 @@ const Cardetails = () => {
 
   const fetchCarDetails = async () => {
     try {
-      const response = await fetch(`${serverApi}/showroomcar/getcardetails`);
+      const response = await fetch(`${serverApi}/api/showroomcar/getcardetails`);
        
 
       const data = await response.json();

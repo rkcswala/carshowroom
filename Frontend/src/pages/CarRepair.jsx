@@ -83,7 +83,7 @@ const CarRepair = () => {
       
       try {
   
-        const response = await fetch(`${serverApi}/service/repairbooking`,
+        const response = await fetch(`${serverApi}/api/service/repairbooking`,
           {
             method: 'POST',
             headers: {

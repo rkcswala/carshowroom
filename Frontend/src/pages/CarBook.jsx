@@ -37,7 +37,7 @@ const CarBook = () => {
     try {
 
       const response = await fetch(
-        `${serverApi}/carbooking/book`,
+        `${serverApi}/api/carbooking/book`,
         
         {
           method: 'POST',
