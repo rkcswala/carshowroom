@@ -267,7 +267,7 @@ const AdminDashboard = () => {
       // console.log(data.addcardetails);
 
       setaddcars(data.addcardetails)
-      settotalcar(data.addcardetails.length)
+      settotalcar(data.addcardetails.length())
 
     } catch (error) {
       console.error('Error fetching car details:', error);
@@ -311,7 +311,7 @@ const AdminDashboard = () => {
 
 
   useEffect(() => {
-    
+
       fetchcardetails();
       cardetails();
       service();
