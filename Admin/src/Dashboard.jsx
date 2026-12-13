@@ -311,12 +311,12 @@ const AdminDashboard = () => {
 
 
   useEffect(() => {
-    setInterval(() => {
+   
       fetchcardetails();
       cardetails();
       service();
       getmessage();
-    }, 1000);
+   
 
 
   }, []);
