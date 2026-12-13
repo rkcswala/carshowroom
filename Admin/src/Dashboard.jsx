@@ -283,7 +283,7 @@ const AdminDashboard = () => {
       // console.log(data.booking);
 
       setbookservice(data.booking)
-      settotalservicing(data.booking.length())
+      settotalservicing(data.booking.length)
 
     } catch (error) {
       console.log(error);
