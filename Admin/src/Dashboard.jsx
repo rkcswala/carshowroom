@@ -260,29 +260,7 @@ const AdminDashboard = () => {
     }
   };
 
- 
-
-  const service = async () => {
-    try {
-      const response = await fetch(`${serverapi}/service/repairbookingdetails`, {
-        method: 'GET'
-      })
-      const data = await response.json()
-      // console.log(data.booking);
-
-      const result = Array.isArray(data.booking) ? data.booking :[];
-
-      setbookservice(result)
-      settotalservicing(result.length)
-
-    } catch (error) {
-      console.log(error);
-
-    }
-  };
-
-  useEffect(()=>{
- const cardetails = async () => {
+  const cardetails = async () => {
   try {
     const response = await fetch(
       `${serverapi}/showroomcar/getcardetails`
@@ -306,8 +284,27 @@ const AdminDashboard = () => {
     settotalcar(0);
   }
 };
-cardetails()
-  },[])
+
+  const service = async () => {
+    try {
+      const response = await fetch(`${serverapi}/service/repairbookingdetails`, {
+        method: 'GET'
+      })
+      const data = await response.json()
+      // console.log(data.booking);
+
+      const result = Array.isArray(data.booking) ? data.booking :[];
+
+      setbookservice(result)
+      settotalservicing(result.length)
+
+    } catch (error) {
+      console.log(error);
+
+    }
+  };
+
+ 
 
   const getmessage = async () => {
     try {
@@ -345,7 +342,7 @@ cardetails()
 
 
   fetchcardetails();
-  
+  cardetails();
   service();
  
 
