@@ -61,7 +61,7 @@ const AdminDashboard = () => {
 
     try {
       const response = await fetch(`${serverapi}/carbooking/update/${selectedBooking._id}`,
-       
+
         {
           method: 'PUT',
           headers: {
@@ -97,7 +97,7 @@ const AdminDashboard = () => {
 
     try {
       const response = await fetch(`${serverapi}/service/update/${servicebooking._id}`,
-       
+
         {
           method: "PUT",
           headers: {
@@ -155,7 +155,7 @@ const AdminDashboard = () => {
 
     try {
       const response = await fetch(`${serverapi}/carbooking/delete/${id}`,
-       
+
         {
           method: "DELETE"
         }
@@ -179,7 +179,7 @@ const AdminDashboard = () => {
 
     try {
       const response = await fetch(`${serverapi}/service/delete/${id}`,
-       
+
         { method: "DELETE" }
       );
 
@@ -209,7 +209,7 @@ const AdminDashboard = () => {
 
     try {
       const response = await fetch(`${serverapi}/contact/delete/${id}`,
-       
+
         {
           method: "DELETE",
         }
@@ -235,7 +235,7 @@ const AdminDashboard = () => {
   const deletecar = async (id) => {
     try {
       const response = await fetch(`${serverapi}/showroomcar/deletecar/${id}`,
-       
+
         {
           method: 'DELETE'
         }
@@ -264,7 +264,7 @@ const AdminDashboard = () => {
         method: 'GET',
       });
       const data = await response.json();
-     
+
 
       setaddcars(data.addcardetails)
       settotalcar(data.addcardetails.length)
@@ -310,19 +310,18 @@ const AdminDashboard = () => {
   };
 
 
- 
-const useEffect = (() => {
- 
-fetchcardetails();
-      cardetails();
-      service();
-      getmessage();
- 
-}, [])
+
+
+  fetchcardetails();
+  cardetails();
+  service();
+  getmessage();
 
 
 
-      
+
+
+
 
 
 
@@ -493,31 +492,31 @@ fetchcardetails();
               </div>
 
 
-             <div className="image">
-               <div className="car-view-image">
-                <img
-                  src={selectedcar.image}
-                  alt={selectedcar.name}
-                />
+              <div className="image">
+                <div className="car-view-image">
+                  <img
+                    src={selectedcar.image}
+                    alt={selectedcar.name}
+                  />
 
-                <span className="car-type-badge">
-                  {selectedcar.type}
-                </span>
-              </div>
-              <div className="car-view-title">
-                <div>
-                  <h2>{selectedcar.name}</h2>
-                  <p>{selectedcar.brand} | {selectedcar.model}</p>
+                  <span className="car-type-badge">
+                    {selectedcar.type}
+                  </span>
                 </div>
+                <div className="car-view-title">
+                  <div>
+                    <h2>{selectedcar.name}</h2>
+                    <p>{selectedcar.brand} | {selectedcar.model}</p>
+                  </div>
 
-                <h2 className="car-view-price">
-                  ₹{Number(selectedcar.price).toLocaleString('en-IN')}
-                </h2>
+                  <h2 className="car-view-price">
+                    ₹{Number(selectedcar.price).toLocaleString('en-IN')}
+                  </h2>
+                </div>
               </div>
-             </div>
 
 
-              
+
 
 
               <h3 className="car-section-heading">
