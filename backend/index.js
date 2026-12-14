@@ -16,7 +16,7 @@ app.use(express.urlencoded({ extended: true }));
 
 const allowedOrigins = [
   'https://carshowroom001.netlify.app',
-    'https://carshowroom-admin.netlify.app'
+  'https://carshowroom-admin.netlify.app'
 ];
 
 app.use(cors({
@@ -33,30 +33,21 @@ app.use(cors({
 
 
 app.use('/api/carbooking', carbookingRoute);
-app.use('/api',Adminroute);
-app.use('/api/showroomcar',AddcarRoute);
-app.use('/api/service',ServiceRoute)
-app.use('/api/contact',messageRoute)
+app.use('/api', Adminroute);
+app.use('/api/showroomcar', AddcarRoute);
+app.use('/api/service', ServiceRoute)
+app.use('/api/contact', messageRoute)
 
 app.get('/', (req, res) => {
-    res.send('Server is running successfully!');
+  res.send('Server is running successfully!');
 });
 
 
-const dbfunction = async()=>{
-  try {
-     await  DBconnection()
-  } catch (error) {
-    console.log('database error:',error);
-    
-  }
- 
-}
 
-dbfunction();
+
 
 const port = process.env.PORT || 4000;
 app.listen(port, () => {
-    console.log(`Server is start on port ${port}`);
-   
+  console.log(`Server is start on port ${port}`);
+  DBconnection()
 });
