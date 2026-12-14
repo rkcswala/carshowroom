@@ -4,7 +4,7 @@ import { useParams, useNavigate } from 'react-router-dom';
 import '../style/cardetails.css';
 
 import Primarybtn from '../components/Primarybtn';
-import serverApi from '../serverapi';
+import serverApi from '../serverapi.js';
 
 const Cardetails = () => {
 
@@ -16,7 +16,7 @@ const Cardetails = () => {
 
   const fetchCarDetails = async () => {
     try {
-      const response = await fetch(`${serverApi}/api/showroomcar/getcardetails`);
+      const response = await fetch(`${serverApi}/showroomcar/getcardetails`);
        
 
       const data = await response.json();

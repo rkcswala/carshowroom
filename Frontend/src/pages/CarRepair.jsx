@@ -2,7 +2,7 @@
 import React, { useState } from 'react';
 import '../style/carRepair.css';
 import {useNavigate} from 'react-router-dom';
-import serverApi from '../serverapi';
+import serverApi from '../serverapi.js';
 const CarRepair = () => {
   const navigate = useNavigate()
 
@@ -83,7 +83,7 @@ const CarRepair = () => {
       
       try {
   
-        const response = await fetch(`${serverApi}/api/service/repairbooking`,
+        const response = await fetch(`${serverApi}/service/repairbooking`,
           {
             method: 'POST',
             headers: {

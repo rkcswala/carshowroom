@@ -310,14 +310,14 @@ const AdminDashboard = () => {
   };
 
 
-  useEffect(() => {
+ 
 
       fetchcardetails();
       cardetails();
       service();
       getmessage();
 
-  }, []);
+
 
   const logoutbtn = () => {
     dispatch(logout())

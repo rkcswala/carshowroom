@@ -14,13 +14,7 @@ const app = express();
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-app.use(cors({
-  origin: [
-    'https://carshowroom123.vercel.app',
-    'https://carshowroom-amb3.vercel.app'
-  ],
-  credentials: true
-}));
+app.use(cors());
 
 
 

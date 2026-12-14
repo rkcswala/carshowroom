@@ -2,7 +2,7 @@
 import React, { useState } from 'react';
 import '../style/carbook.css';
 import { useNavigate } from 'react-router-dom';
-import serverApi from '../serverapi';
+import serverApi from '../serverapi.js';
 
 const CarBook = () => {
 
@@ -36,7 +36,7 @@ const CarBook = () => {
     
     try {
 
-      const response = await fetch( `${serverApi}/api/carbooking/book`, {
+      const response = await fetch( `${serverApi}/carbooking/book`, {
        
           method: 'POST',
           headers: {

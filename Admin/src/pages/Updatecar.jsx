@@ -1,7 +1,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import serverapi from '../serverapi';
+import serverapi from '../serverapi.js';
 
 
 const Updatecar = () => {
