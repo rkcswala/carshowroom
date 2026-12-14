@@ -142,8 +142,10 @@ const AdminDashboard = () => {
         method: 'GET',
       });
       const data = await response.json();
-      setbookcar(data.bookings);
-      settotalbooking(data.bookings.length)
+
+      const result = Array.isArray(data.bookings) ? data.bookings : []
+      setbookcar(result);
+      settotalbooking(result.length)
 
     } catch (error) {
       console.error('Error fetching car details:', error);
@@ -291,8 +293,10 @@ const AdminDashboard = () => {
       const data = await response.json()
       // console.log(data.booking);
 
-      setbookservice(data.booking)
-      settotalservicing(data.booking.length)
+      const result = Array.isArray(data.booking) ? data.booking :[];
+
+      setbookservice(result)
+      settotalservicing(result.length)
 
     } catch (error) {
       console.log(error);
@@ -308,8 +312,10 @@ const AdminDashboard = () => {
       const data = await response.json()
       // console.log(data.data);
 
-      setmessage(data.data)
-      settotalmessage(data.data.length)
+      const result = Array.isArray(data.data) ? data.data :[];
+
+      setmessage(result)
+      settotalmessage(result.length)
 
 
     } catch (error) {
