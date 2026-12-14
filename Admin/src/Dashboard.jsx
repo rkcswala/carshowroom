@@ -311,11 +311,18 @@ const AdminDashboard = () => {
 
 
  
-
-      fetchcardetails();
+const useEffect = (() => {
+ 
+fetchcardetails();
       cardetails();
       service();
       getmessage();
+ 
+}, [])
+
+
+
+      
 
 
 
