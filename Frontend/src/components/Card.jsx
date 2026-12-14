@@ -28,9 +28,9 @@ const Card = () => {
       console.error('Error fetching car details:', error);
     }
   };
-useEffect(()=>{
+
   cardetails()
-},[])
+
 
   return (
     <>
