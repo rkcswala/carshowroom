@@ -328,6 +328,8 @@ const AdminDashboard = () => {
   useEffect(() => {
   getmessage();
   cardetails()
+   fetchcardetails()
+
 
   const interval = setInterval(() => {
     getmessage();
