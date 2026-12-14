@@ -297,7 +297,7 @@ const AdminDashboard = () => {
         method: 'GET'
       })
       const data = await response.json()
-      console.log(data.data);
+      // console.log(data.data);
 
       setmessage(data.data)
       settotalmessage(data.data.length)
@@ -310,13 +310,22 @@ const AdminDashboard = () => {
   };
 
 
+  useEffect(() => {
+  getmessage();
+
+  const interval = setInterval(() => {
+    getmessage();
+  }, 5000);
+
+  return () => clearInterval(interval);
+
+}, []);
 
 
   fetchcardetails();
   cardetails();
   service();
-  getmessage();
-
+ 
 
 
 
