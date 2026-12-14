@@ -1,4 +1,4 @@
- const serverApi = 'https://carshowroom-taupe.vercel.app/api';
+ const serverApi = 'https://carshowroom-orcin-eight.vercel.app/api';
 
 
  export default serverApi;
