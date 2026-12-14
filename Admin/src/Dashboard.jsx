@@ -328,10 +328,7 @@ const AdminDashboard = () => {
 
 
   useEffect(() => {
-  getmessage();
   
-
-
   const interval = setInterval(() => {
     getmessage();
   }, 5000);
