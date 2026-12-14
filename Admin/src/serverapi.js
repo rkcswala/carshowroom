@@ -1,4 +1,4 @@
-const serverapi = 'https://carshowroom-taupe.vercel.app/api'
+const serverapi = 'https://carshowroom-taupe.vercel.app'
 
 
 
