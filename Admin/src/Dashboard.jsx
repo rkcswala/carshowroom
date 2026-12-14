@@ -297,7 +297,7 @@ const AdminDashboard = () => {
         method: 'GET'
       })
       const data = await response.json()
-      // console.log(data.data);
+      console.log(data.data);
 
       setmessage(data.data)
       settotalmessage(data.data.length)

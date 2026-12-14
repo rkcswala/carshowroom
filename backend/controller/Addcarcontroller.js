@@ -31,7 +31,7 @@ export const getAddcardetails = async (req, res) => {
   } catch (error) {
     res.status(500).json({
       success: false,
-      message: 'server error',
+      message: error.message,
     })
   }
 }
@@ -63,7 +63,7 @@ export const updatecars = async (req, res) => {
   } catch (error) {
     res.status(500).json({
       success: false,
-      message: 'server error..'
+      message: error.message
     })
   }
 }
@@ -91,7 +91,7 @@ export const deletecars = async(req,res)=>{
   } catch (error) {
     res.status(500).json({
       success:false,
-      message:'server error,error.massage'
+      message:error.massage
     })
   }
 }
