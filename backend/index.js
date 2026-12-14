@@ -42,7 +42,18 @@ app.get('/', (req, res) => {
     res.send('Server is running successfully!');
 });
 
- DBconnection()
+
+const dbfunction = async()=>{
+  try {
+     await  DBconnection()
+  } catch (error) {
+    console.log('database error:',error);
+    
+  }
+ 
+}
+
+dbfunction();
 
 const port = process.env.PORT || 4000;
 app.listen(port, () => {
