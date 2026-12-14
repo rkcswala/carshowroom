@@ -47,7 +47,17 @@ app.get('/', (req, res) => {
 
 
 const port = process.env.PORT || 4000;
-app.listen(port, () => {
-  console.log(`Server is start on port ${port}`);
-  DBconnection()
-});
+const startServer = async () => {
+  try {
+    await DBconnection();
+
+    app.listen(port, () => {
+      console.log(`Server running on ${port}`);
+    });
+  } catch (error) {
+    console.log("Server startup failed:", error.message);
+    process.exit(1);
+  }
+};
+
+startServer();
