@@ -259,20 +259,29 @@ const AdminDashboard = () => {
   };
 
   const cardetails = async () => {
-    try {
-      const response = await fetch(`${serverapi}/showroomcar/getcardetails`, {
-        method: 'GET',
-      });
-      const data = await response.json();
+  try {
+    const response = await fetch(
+      `${serverapi}/showroomcar/getcardetails`
+    );
 
+    const data = await response.json();
 
-      setaddcars(data.addcardetails)
-      settotalcar(data.addcardetails.length)
-
-    } catch (error) {
-      console.error('Error fetching car details:', error);
+    if (!response.ok || !Array.isArray(data.addcardetails)) {
+      console.error("Car API Error:", data.message);
+      setaddcars([]);
+      settotalcar(0);
+      return;
     }
-  };
+
+    setaddcars(data.addcardetails);
+    settotalcar(data.addcardetails.length);
+
+  } catch (error) {
+    console.error("Error fetching car details:", error);
+    setaddcars([]);
+    settotalcar(0);
+  }
+};
 
   const service = async () => {
     try {
