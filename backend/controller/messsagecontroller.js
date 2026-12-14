@@ -17,7 +17,7 @@ export const messagepost = async (req, res) => {
 
     res.status(500).json({
       success: false,
-      message: "Server error."
+      message: error.message
     });
   }
 };
@@ -45,7 +45,7 @@ export const getmessage = async (req, res) => {
 
     res.status(500).json({
       success: false,
-      message: "Server error."
+      message: error.message
     });
   }
 };
@@ -79,7 +79,7 @@ export const delmessage = async (req, res) => {
 
     return res.status(500).json({
       success: false,
-      message: "Server error.",
+      message: error.message,
     });
   }
 };
