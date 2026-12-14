@@ -21,12 +21,10 @@ const Cardetails = () => {
 
       const data = await response.json();
 
-      if (response.ok && data.success) {
-        setCars(data.addcardetails || []);
-      } else {
-        console.log(data.message || 'Unable to fetch cars');
-      }
 
+      const result = Array.isArray(data.addcardetails) ? data.addcardetails: []
+       setCars(result);
+     
     } catch (error) {
       console.error('Error fetching car details:', error);
     } 
