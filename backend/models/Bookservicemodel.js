@@ -14,7 +14,7 @@ const serviceBookingSchema = new mongoose.Schema({
     required: true
   },
   date: {
-    type: Date,
+    type: String,
     required: true
   }
 }, { timestamps: true });
