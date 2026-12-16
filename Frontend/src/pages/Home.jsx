@@ -2,7 +2,6 @@
 import React, { useState } from 'react';
 import '../style/home.css';
 import Primarybtn from '../components/Primarybtn';
-import Secondarybtn from '../components/Secondarybtn';
 import Card from '../components/Card';
 
 const Home = () => {
