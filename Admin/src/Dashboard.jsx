@@ -261,29 +261,29 @@ const AdminDashboard = () => {
   };
 
   const cardetails = async () => {
-  try {
-    const response = await fetch(
-      `${serverapi}/showroomcar/getcardetails`
-    );
+    try {
+      const response = await fetch(
+        `${serverapi}/showroomcar/getcardetails`
+      );
 
-    const data = await response.json();
+      const data = await response.json();
 
-    if (!response.ok || !Array.isArray(data.addcardetails)) {
-      console.error("Car API Error:", data.message);
+      if (!response.ok || !Array.isArray(data.addcardetails)) {
+        console.error("Car API Error:", data.message);
+        setaddcars([]);
+        settotalcar(0);
+        return;
+      }
+
+      setaddcars(data.addcardetails);
+      settotalcar(data.addcardetails.length);
+
+    } catch (error) {
+      console.error("Error fetching car details:", error);
       setaddcars([]);
       settotalcar(0);
-      return;
     }
-
-    setaddcars(data.addcardetails);
-    settotalcar(data.addcardetails.length);
-
-  } catch (error) {
-    console.error("Error fetching car details:", error);
-    setaddcars([]);
-    settotalcar(0);
-  }
-};
+  };
 
   const service = async () => {
     try {
@@ -293,7 +293,7 @@ const AdminDashboard = () => {
       const data = await response.json()
       // console.log(data.booking);
 
-      const result = Array.isArray(data.booking) ? data.booking :[];
+      const result = Array.isArray(data.booking) ? data.booking : [];
 
       setbookservice(result)
       settotalservicing(result.length)
@@ -304,7 +304,7 @@ const AdminDashboard = () => {
     }
   };
 
- 
+
 
   const getmessage = async () => {
     try {
@@ -314,7 +314,7 @@ const AdminDashboard = () => {
       const data = await response.json()
       // console.log(data.data);
 
-      const result = Array.isArray(data.data) ? data.data :[];
+      const result = Array.isArray(data.data) ? data.data : [];
 
       setmessage(result)
       settotalmessage(result.length)
@@ -328,20 +328,21 @@ const AdminDashboard = () => {
 
 
   useEffect(() => {
-  
-  const interval = setInterval(() => {
-    getmessage();
-  }, 5000);
 
-  return () => clearInterval(interval);
+    const interval = setInterval(() => {
+      getmessage();
+      fetchcardetails();
+      cardetails();
+      service();
 
-}, []);
+    }, 5000);
+
+    return () => clearInterval(interval);
+
+  }, []);
 
 
-  fetchcardetails();
-  cardetails();
-  service();
- 
+
 
 
 
