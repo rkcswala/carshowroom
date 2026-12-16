@@ -29,7 +29,9 @@ const Card = () => {
     }
   };
 
-  cardetails()
+  useEffect(()=>{
+    cardetails()
+  },[])
 
 
   return (
