@@ -11,7 +11,7 @@ import {
 import { MdMiscellaneousServices } from "react-icons/md";
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { useDispatch, useSelector } from 'react-redux';
+import { useDispatch } from 'react-redux';
 import { logout } from './Redux/userSlice';
 import serverapi from './serverapi.js';
 
@@ -19,8 +19,7 @@ const AdminDashboard = () => {
 
   const dispatch = useDispatch()
 
-  const admin = useSelector((state) => state.Admin)
-
+  
 
   const navigate = useNavigate();
   const [bookcar, setbookcar] = useState([]);
@@ -48,10 +47,10 @@ const AdminDashboard = () => {
 
 
 
-  const [totalbooking, settotalbooking] = useState()
-  const [totalservicing, settotalservicing] = useState()
-  const [totalcar, settotalcar] = useState()
-  const [totalmessage, settotalmessage] = useState()
+  const [totalbooking, settotalbooking] = useState(0)
+  const [totalservicing, settotalservicing] = useState(0)
+  const [totalcar, settotalcar] = useState(0)
+  const [totalmessage, settotalmessage] = useState(0)
 
 
 
@@ -78,17 +77,19 @@ const AdminDashboard = () => {
 
       const data = await response.json();
 
-      if (data.success) {
+      if (response.ok && data.success) {
         alert('Booking Updated Successfully');
 
         seteditpopup(false);
-        fetchcardetails();
+        // Refresh the car-booking table, not the car inventory.
+        await carbooking();
       } else {
         alert(data.message);
       }
 
     } catch (error) {
-      console.log('Update Error:', error);
+      console.error('Update Error:', error);
+      alert(error.message || 'Unable to update booking');
     }
   };
 
@@ -119,11 +120,11 @@ const AdminDashboard = () => {
 
         setserviceeditpopup(false);
 
-        // Update the table immediately
+       
         setbookservice((prev) =>
           prev.map((item) =>
             item._id === servicebooking._id
-              ? data.booking
+              ? (data.booking || servicebooking)
               : item
           )
         );
@@ -133,17 +134,18 @@ const AdminDashboard = () => {
       }
 
     } catch (error) {
-      // console.log("Update Error:", error);
+      console.error('Service update error:', error);
+      alert(error.message || 'Unable to update service booking');
     }
   };
-  const fetchcardetails = async () => {
+  const carbooking = async () => {
     try {
       const response = await fetch(`${serverapi}/carbooking/details`, {
         method: 'GET',
       });
       const data = await response.json();
 
-      const result = Array.isArray(data.bookings) ? data.bookings : []
+      const result = Array.isArray(data.bookings) ? data.bookings : [];
       setbookcar(result);
       settotalbooking(result.length)
 
@@ -167,7 +169,7 @@ const AdminDashboard = () => {
 
       if (response.ok && data.success) {
         alert("Car booking deleted successfully!");
-        cardetails();
+        await carbooking();
       } else {
         alert(data.message || "Unable to delete car booking");
       }
@@ -328,17 +330,10 @@ const AdminDashboard = () => {
 
 
   useEffect(() => {
-    fetchcardetails();
+    carbooking();
     cardetails();
     service();
-    const interval = setInterval(() => {
-      getmessage();
-
-
-    }, 5000);
-
-    return () => clearInterval(interval);
-
+    getmessage();
   }, []);
 
 
@@ -477,7 +472,7 @@ const AdminDashboard = () => {
               </thead>
               <tbody>
                 {addcars.map((car, index) => (
-                  <tr key={index}>
+                  <tr key={car._id || index}>
                     <td>{index + 1}</td>
                     <td>
                       <div className="car-table-info">
@@ -500,7 +495,7 @@ const AdminDashboard = () => {
         </section>
 
 
-        {carview && (
+        {carview && selectedcar && (
           <div className="car-view-overlay">
             <div className="car-view-modal">
               <div className="car-view-header">
@@ -714,7 +709,7 @@ const AdminDashboard = () => {
           </div>
         )}
 
-        {viewpopup && (
+        {viewpopup && selectedBooking && (
           <div className="booking-view-card">
 
             <h3>Booking Details</h3>
@@ -774,18 +769,18 @@ const AdminDashboard = () => {
                 </tr>
               </thead>
               <tbody>
-                {bookcar.map((bookcar, index) => (
-                  <tr key={index}>
+                {bookcar.map((booking, index) => (
+                  <tr key={booking._id || index}>
                     <td>{index + 1}</td>
-                    <td>{bookcar._id}</td>
-                    <td>{bookcar.name}</td>
-                    <td>{bookcar.address}</td>
-                    <td>{bookcar.date}</td>
-                    <td>{bookcar.payment}</td>
+                    <td>{booking._id}</td>
+                    <td>{booking.name}</td>
+                    <td>{booking.address}</td>
+                    <td>{booking.date}</td>
+                    <td>{booking.payment}</td>
                     <td className="action-buttons">
-                      <button aria-label="View" onClick={() => { setviewpopup(true); setSelectedBooking(bookcar); }}><FaEye /></button>
-                      <button aria-label="Edit" onClick={() => { seteditpopup(true); setSelectedBooking(bookcar); }} ><FaEdit /></button>
-                      <button aria-label="Delete" onClick={() => deleteBooking(bookcar._id)}><FaTrash /></button>
+                      <button aria-label="View" onClick={() => { setviewpopup(true); setSelectedBooking(booking); }}><FaEye /></button>
+                      <button aria-label="Edit" onClick={() => { seteditpopup(true); setSelectedBooking({ ...booking }); }} ><FaEdit /></button>
+                      <button aria-label="Delete" onClick={() => deleteBooking(booking._id)}><FaTrash /></button>
                     </td>
                   </tr>
                 ))}
@@ -897,7 +892,7 @@ const AdminDashboard = () => {
         )}
 
 
-        {serviceeditpopup && (
+        {serviceeditpopup && servicebooking && (
           <div className="edit-popup">
 
             <div className="edit-header">
@@ -1011,7 +1006,7 @@ const AdminDashboard = () => {
               </thead>
               <tbody>
                 {message.map((message, index) => (
-                  <tr key={index}>
+                  <tr key={message._id || index}>
                     <td>{index + 1}</td>
                     <td>{message.name}</td>
                     <td>{message.email}</td>
@@ -1040,7 +1035,7 @@ const AdminDashboard = () => {
         </section>
 
 
-        {messageview && (
+        {messageview && selectmessage && (
           <div className="message-popup-overlay">
             <div className="message-view-popup">
               <div className="message-popup-header">
